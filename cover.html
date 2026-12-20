@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+#w{position:absolute;left:16px;top:16px;width:360px;height:360px;padding:10px}
+#c{width:100%;height:100%;border-radius:8px;object-fit:cover;background:#1a1d28;display:block;transition:opacity .45s}
+#c.o{opacity:0}
+</style>
+<div id=w class=panel><img id=c></div><script src=common.js></script>
+<script>
+const c=document.getElementById("c");let cur="";
+const big=u=>u.replace(/=w\d+-h\d+.*$/,"=w800-h800-l90-rj");
+connect(m=>{
+  if(m.type!=="now"||!m.data.thumb)return;
+  const u=big(m.data.thumb); if(u===cur)return; cur=u;
+  c.classList.add("o");
+  setTimeout(()=>{c.src=u;c.onload=()=>c.classList.remove("o");c.onerror=()=>{c.src=m.data.thumb;c.classList.remove("o")}},450);
+});
+</script>
