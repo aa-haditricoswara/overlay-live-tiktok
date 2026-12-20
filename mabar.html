@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+#w{position:absolute;left:16px;top:16px;width:290px;padding:18px 16px 12px}
+h1{font:700 28px 'Cormorant Garamond',Georgia,serif;text-align:center;color:var(--gold);letter-spacing:1px}
+.ln{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 0 10px}
+.r{display:flex;align-items:center;gap:10px;padding:8px 8px;border-bottom:1px solid rgba(214,182,109,.15)}
+.r:first-child{background:rgba(214,182,109,.13);border-radius:8px}
+.no{width:20px;text-align:center;font:700 20px 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.av{width:36px;height:36px;flex:none}
+.nm{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em,.more{text-align:center;color:var(--mute);font-size:13px;padding:14px 0 6px}
+</style>
+<div id=w class=panel><h1>Up Next Mabar</h1><div class=ln></div><div id=l></div></div><script src=common.js></script>
+<script>
+const L=document.getElementById("l");
+connect(m=>{ if(m.type!=="mabar")return; L.innerHTML="";
+  if(!m.data.length){L.innerHTML='<div class=em>Ketik “ikut bang” untuk masuk antrean</div>';return;}
+  m.data.slice(0,10).forEach((u,i)=>{const r=document.createElement("div");r.className="r";
+    r.innerHTML='<div class=no></div><img class=av><div class=nm></div>';
+    r.querySelector(".no").textContent=i+1;const im=r.querySelector("img");im.src=u.avatar;im.onerror=()=>im.style.visibility="hidden";
+    r.querySelector(".nm").textContent=u.name;L.appendChild(r);});
+  if(m.data.length>10){const d=document.createElement("div");d.className="more";d.textContent="+"+(m.data.length-10)+" lainnya";L.appendChild(d);}
+});
+</script>

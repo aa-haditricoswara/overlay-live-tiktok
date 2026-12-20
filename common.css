@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+:root{--gold:#d6b66d;--gold2:#8f7338;--ivory:#f6f0e1;--mute:#a9a291}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent;overflow:hidden;font-family:Inter,'Segoe UI',sans-serif;color:var(--ivory)}
+.panel{background:linear-gradient(160deg,rgba(18,21,33,.93),rgba(8,9,15,.93));border:1px solid rgba(214,182,109,.45);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.av{border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#222}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}

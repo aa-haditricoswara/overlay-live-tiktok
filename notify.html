@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+#w{position:absolute;left:16px;top:16px;width:440px}
+.t{display:flex;gap:14px;align-items:center;padding:14px 18px;position:relative;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+.t::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--gold);border-radius:3px}
+.t.out{opacity:0;transform:translateY(-20px);transition:.6s}
+.th{width:68px;height:68px;border-radius:10px;object-fit:cover;border:1px solid var(--gold);background:#222;flex:none}
+.lb{font:700 18px 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.ti{font-size:16px;font-weight:600;line-height:1.2;margin-top:2px}
+.ar{font-size:13px;color:var(--mute);margin-top:2px}
+.by{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:12px}
+.by img{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold)}
+@keyframes in{from{opacity:0;transform:translateY(-24px)}}
+</style>
+<div id=w></div><script src=common.js></script>
+<script>
+const W=document.getElementById("w"),Q=[];let busy=false;
+function next(){ if(busy||!Q.length)return; busy=true; const d=Q.shift(),c=document.createElement("div"); c.className="t panel";
+  c.innerHTML='<img class=th><div style="min-width:0"><div class=lb>Request masuk antrean</div><div class=ti></div><div class=ar></div><div class=by><img><span></span></div></div>';
+  const th=c.querySelector(".th"); if(d.thumb)th.src=d.thumb; th.onerror=()=>th.style.visibility="hidden";
+  c.querySelector(".ti").textContent=d.title; c.querySelector(".ar").textContent=d.artist;
+  const av=c.querySelector(".by img"); av.src=d.avatar; av.onerror=()=>av.style.display="none";
+  c.querySelector(".by span").textContent="Dari "+d.by+", antrean ke-"+d.position;
+  W.appendChild(c);
+  setTimeout(()=>{c.classList.add("out");setTimeout(()=>{c.remove();busy=false;next();},700)},6000);
+}
+connect(m=>{ if(m.type==="notify"){Q.push(m.data);next();} });
+</script>

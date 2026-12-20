@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+#w{position:absolute;left:16px;top:16px;width:400px;padding:18px}
+.top{display:flex;gap:14px;align-items:center}
+#th{width:86px;height:86px;border-radius:10px;object-fit:cover;border:1px solid var(--gold);flex:none;background:#222}
+.lb{font:600 12px Inter;color:var(--gold);margin-bottom:3px}
+#t{font:700 25px 'Cormorant Garamond',Georgia,serif;line-height:1.1}
+#a{color:var(--mute);font-size:13px;margin-top:3px}
+#by{color:var(--gold);font-size:12px;margin-top:4px}
+.bar{height:4px;background:rgba(255,255,255,.14);border-radius:4px;margin:16px 0 6px;overflow:hidden}
+#f{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.tm{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sec{margin-top:14px;padding-top:12px;border-top:1px solid rgba(214,182,109,.3)}
+h4{font:700 18px 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin-bottom:8px}
+.nx{display:flex;gap:12px;align-items:center}
+#nth{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#222;flex:none}
+#nt{font-size:15px;font-weight:600;line-height:1.2}
+#na{font-size:12px;color:var(--mute);margin-top:2px}
+.qi{display:flex;gap:10px;padding:6px 0;border-top:1px solid rgba(214,182,109,.15);font-size:13px}
+.qi b{color:var(--gold);width:16px;flex:none}.qi span{color:var(--mute)}
+</style>
+<div id=w class=panel>
+  <div class=top><img id=th><div style="min-width:0"><div class=lb>Sedang diputar</div><div id=t>Menunggu lagu...</div><div id=a></div><div id=by></div></div></div>
+  <div class=bar><div id=f></div></div>
+  <div class=tm><span id=el>0:00</span><span id=du>0:00</span></div>
+  <div class=sec id=nxw hidden><h4>Selanjutnya</h4>
+    <div class=nx><img id=nth><div style="min-width:0"><div id=nt></div><div id=na></div></div></div></div>
+  <div class=sec id=qw hidden><h4>Antrean request</h4><div id=q></div></div>
+</div><script src=common.js></script>
+<script>
+const $=id=>document.getElementById(id); let now=null;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+connect(m=>{
+  if(m.type==="now"){now=m.data;$("t").textContent=now.title;$("a").textContent=now.artist;$("by").textContent=now.by?"Request dari "+now.by:"";
+    if(now.thumb)$("th").src=now.thumb;$("du").textContent=fmt(now.duration);
+    const n=now.next;$("nxw").hidden=!n;
+    if(n){$("nt").textContent=n.title;$("na").textContent=n.artist+(n.request?" - request dari "+n.by:"");if(n.thumb)$("nth").src=n.thumb;}}
+  if(m.type==="requests"){const q=$("q");q.innerHTML="";const rest=m.data.slice(1,5);$("qw").hidden=!rest.length;
+    rest.forEach((r,i)=>{const d=document.createElement("div");d.className="qi";const n=document.createElement("b");n.textContent=i+2;
+      const s=document.createElement("div");s.textContent=r.title+" - "+r.artist;const by=document.createElement("span");by.textContent=" dari "+r.by.name;s.appendChild(by);d.append(n,s);q.appendChild(d);});}
+});
+setInterval(()=>{if(!now)return;const p=Math.min(now.duration,now.pos+(now.playing?(Date.now()-now.rx)/1000:0));
+  $("f").style.width=(p/now.duration*100)+"%";$("el").textContent=fmt(p);},250);
+</script>

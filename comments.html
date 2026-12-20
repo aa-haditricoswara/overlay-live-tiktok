@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+#box{position:absolute;left:16px;bottom:16px;width:440px;display:flex;flex-direction:column;gap:10px}
+.card{display:flex;gap:14px;align-items:center;padding:12px 18px 12px 20px;position:relative;animation:in .5s cubic-bezier(.2,.8,.2,1);transition:.6s}
+.card::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--gold);border-radius:3px}
+.card.out{opacity:0;transform:translateX(-30px)}
+.av{width:50px;height:50px;flex:none}
+.nm{font:700 20px 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.tx{font-size:15px;line-height:1.4;word-break:break-word}
+@keyframes in{from{opacity:0;transform:translateX(-40px)}}
+</style>
+<div id=box></div><script src=common.js></script>
+<script>
+const box=document.getElementById("box");
+connect(m=>{ if(m.type!=="comment")return; const d=m.data,c=document.createElement("div");
+  c.className="card panel"; c.innerHTML='<img class=av><div><div class=nm></div><div class=tx></div></div>';
+  const im=c.querySelector("img"); im.src=d.avatar; im.onerror=()=>im.style.visibility="hidden";
+  c.querySelector(".nm").textContent=d.name; c.querySelector(".tx").textContent=d.text.slice(0,160);
+  box.appendChild(c); while(box.children.length>6)box.firstChild.remove();
+  setTimeout(()=>{c.classList.add("out");setTimeout(()=>c.remove(),700)},15000);
+});
+</script>
