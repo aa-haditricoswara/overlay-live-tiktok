@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+  #isi{position:absolute;left:0;right:0;top:0}
+  .n{height:64px;margin:0 8px 8px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:32px;
+     background:rgba(15,15,25,.75);border:2px solid #f5c542;font:700 22px "Segoe UI",sans-serif;color:#fff}
+  .f{flex:none;width:48px;height:48px;border-radius:50%;background:#555;display:grid;place-items:center;overflow:hidden}
+  .f img{width:100%;height:100%;object-fit:cover}
+  .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<div id="isi"></div>
+<script>
+const KECEPATAN = 40, TINGGI = 76;   // piksel per detik, tinggi baris
+const isi = document.getElementById("isi");
+let nama = [], urut = 0, y = innerHeight, lalu = performance.now();
+
+function sambung(){
+  const ws = new WebSocket("ws://localhost:3000/");
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.type === "joins") nama = m.data;
+  };
+  ws.onclose = () => setTimeout(sambung, 3000);
+}
+
+function jalan(t){
+  const dt = Math.min((t - lalu) / 1000, 0.1);
+  lalu = t;
+  if (nama.length) {
+    y -= KECEPATAN * dt;
+    while (isi.firstChild && y <= -TINGGI) { isi.firstChild.remove(); y += TINGGI; }
+    // tambah baris di bawah; setelah nama terakhir, ulang dari awal
+    while (y + isi.childElementCount * TINGGI < innerHeight) {
+      const d = document.createElement("div");
+      d.className = "n";
+      const p = nama[urut++ % nama.length];
+      const f = document.createElement("div");
+      f.className = "f";
+      f.textContent = p.id.charAt(0).toUpperCase();   // cadangan kalau foto gagal
+      if (p.avatar) {
+        const img = new Image();
+        img.onload = () => f.replaceChildren(img);
+        img.src = p.avatar;
+      }
+      const teks = document.createElement("div");
+      teks.className = "t";
+      teks.textContent = "@" + p.id;
+      d.append(f, teks);
+      isi.appendChild(d);
+    }
+    isi.style.transform = `translateY(${y}px)`;
+  }
+  requestAnimationFrame(jalan);
+}
+sambung();
+requestAnimationFrame(jalan);
+</script>
