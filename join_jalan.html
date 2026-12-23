@@ -4,8 +4,9 @@
   html,body{margin:0;height:100%;overflow:hidden;background:transparent}
   #isi{position:absolute;left:0;right:0;top:0}
   .n{height:64px;margin:0 8px 8px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:32px;
-     background:rgba(15,15,25,.75);border:2px solid #f5c542;font:700 22px "Segoe UI",sans-serif;color:#fff}
-  .f{flex:none;width:48px;height:48px;border-radius:50%;background:#555;display:grid;place-items:center;overflow:hidden}
+     font:800 30px "Segoe UI",sans-serif;color:#fff}
+  .t{-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 2px 6px #000}
+  .f{flex:none;width:48px;height:48px;border-radius:50%;background:#555;border:2px solid #fff;box-sizing:border-box;display:grid;place-items:center;overflow:hidden}
   .f img{width:100%;height:100%;object-fit:cover}
   .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
@@ -20,6 +21,7 @@ function sambung(){
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.type === "joins") nama = m.data;
+    if (m.type === "join_baru") nama.push(m.data);
   };
   ws.onclose = () => setTimeout(sambung, 3000);
 }
